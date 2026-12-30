@@ -1,0 +1,20 @@
+{
+    'name': 'HR Secure Access',
+    'version': '17.0.1.2.0',
+    'summary': 'Audit log, least-privilege access and temporary access requests for HR data',
+    'category': 'Human Resources',
+    'license': 'LGPL-3',
+    'depends': ['hr', 'hr_contract', 'hr_skills'],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'security/rules.xml',
+        'data/sequence.xml',
+        'data/cron.xml',
+        'views/hr_access_log_views.xml',
+        'views/team_contract_views.xml',
+        'views/hr_access_request_views.xml',
+    ],
+    'installable': True,
+    'application': False,
+}

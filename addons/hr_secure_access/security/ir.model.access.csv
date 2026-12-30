@@ -1,0 +1,6 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hr_access_log_auditor,hr.access.log auditor,model_hr_access_log,group_hr_access_auditor,1,0,0,0
+access_hr_contract_team_manager,hr.contract team manager,hr_contract.model_hr_contract,group_hr_team_manager,1,0,0,0
+access_hr_access_request_user,hr.access.request user,model_hr_access_request,base.group_user,1,1,1,0
+access_hr_access_request_hr,hr.access.request hr manager,model_hr_access_request,hr.group_hr_manager,1,1,1,1
+access_hr_access_data_view_user,hr.access.data.view user,model_hr_access_data_view,base.group_user,1,1,1,0

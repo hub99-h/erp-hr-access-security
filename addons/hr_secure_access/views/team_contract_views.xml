@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_team_contract_view_tree" model="ir.ui.view">
+        <field name="name">hr.contract.team.tree</field>
+        <field name="model">hr.contract</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="employee_id"/>
+                <field name="name"/>
+                <field name="date_start"/>
+                <field name="date_end"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="hr_team_contract_view_form" model="ir.ui.view">
+        <field name="name">hr.contract.team.form</field>
+        <field name="model">hr.contract</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="name"/>
+                            <field name="contract_type_id"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="date_start"/>
+                            <field name="date_end"/>
+                            <field name="state"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="hr_team_contract_action" model="ir.actions.act_window">
+        <field name="name">My Team's Contracts</field>
+        <field name="res_model">hr.contract</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('hr_team_contract_view_tree')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('hr_team_contract_view_form')})]"/>
+    </record>
+
+    <menuitem id="hr_team_contract_menu"
+              name="My Team's Contracts"
+              parent="hr.menu_hr_root"
+              action="hr_team_contract_action"
+              groups="group_hr_team_manager"
+              sequence="90"/>
+</odoo>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_access_log_view_tree" model="ir.ui.view">
+        <field name="name">hr.access.log.tree</field>
+        <field name="model">hr.access.log</field>
+        <field name="arch" type="xml">
+            <tree create="false" edit="false" delete="false">
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="employee_name"/>
+                <field name="action"/>
+                <field name="source"/>
+                <field name="field_names"/>
+                <field name="ip_address"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="hr_access_log_view_search" model="ir.ui.view">
+        <field name="name">hr.access.log.search</field>
+        <field name="model">hr.access.log</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="user_id"/>
+                <field name="employee_name"/>
+                <filter name="filter_read" string="Views" domain="[('action', '=', 'read')]"/>
+                <filter name="filter_write" string="Changes" domain="[('action', '=', 'write')]"/>
+                <separator/>
+                <filter name="filter_contract" string="Contracts" domain="[('source', '=', 'contract')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_user" string="User" context="{'group_by': 'user_id'}"/>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_name'}"/>
+                    <filter name="group_day" string="Day" context="{'group_by': 'date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="hr_access_log_action" model="ir.actions.act_window">
+        <field name="name">Access Log</field>
+        <field name="res_model">hr.access.log</field>
+        <field name="view_mode">tree</field>
+    </record>
+
+    <menuitem id="hr_access_log_menu"
+              name="Access Log"
+              parent="hr.menu_hr_root"
+              action="hr_access_log_action"
+              groups="group_hr_access_auditor"
+              sequence="95"/>
+</odoo>
